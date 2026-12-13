@@ -161,7 +161,16 @@ dialog .btns{justify-content:center}
     </div>
   </header>
 
-  <div class="missed noprint" id="missed" hidden aria-live="polite"></div>
+  <section id="command" style="margin-top:24px">
+<h2>SG4 Marketing Command Center | 2027</h2><p>Plan here. Publish in Metricool. Sell through Shopify.</p>
+<div class="btns"><a class="btn" href="https://app.metricool.com/" target="_blank" rel="noopener">Open Metricool</a><a class="btn alt" href="https://www.canva.com/" target="_blank" rel="noopener">Open Canva</a><a class="btn alt" href="https://admin.shopify.com/" target="_blank" rel="noopener">Shopify</a></div>
+<div class="card" style="padding:16px"><h2 id="sg4theme"></h2><p id="sg4idea"></p><h3>Daily CEO checklist</h3><div id="sg4checks"></div><p id="sg4progress" role="status"></p><label><input type="checkbox" id="sg4mode"> Metricool mode: silence legacy in-app posting alerts and missed-post reminders</label><p class="small">Existing imported calendar alerts must be removed separately. Manual posting schedule remains available below.</p></div>
+<h3>Weekly campaign plan</h3><div class="card"><ul class="rhythm"><li>Monday — SG Originals</li><li>Tuesday — SG Blanks</li><li>Wednesday — SG Corporate</li><li>Thursday — SG Promotional</li><li>Friday — New drops and specials</li><li>Saturday — Customer orders and shop videos</li><li>Sunday — Community and next-week planning (90 minutes)</li></ul></div>
+<h3>Weekly performance and sales</h3><p class="small">Enter actual results from Metricool and Shopify. Saved on this device by week.</p><div class="fields" id="sg4metrics"></div><p id="sg4sales"></p>
+<h3>SG4 content planner</h3><div class="fields"><label>Division<select id="sg4division"><option>SG Originals</option><option>SG Blanks</option><option>SG Corporate</option><option>SG Promotional</option></select></label><label>Campaign or product<input id="sg4product"></label></div><label>Caption / photo reference / asset link<textarea id="sg4draft" rows="4" style="width:100%"></textarea></label><div class="btns"><button class="btn" id="sg4save">Save campaign</button></div><div id="sg4bank" class="card"></div>
+<details open><summary>Metricool: 10-step study guide</summary><ol><li>Connect business accounts and verify permissions.</li><li>Choose the SG4 division and product.</li><li>Create photos and videos in Canva or ChatGPT.</li><li>Upload content to Metricool planner.</li><li>Select platforms and adapt formats.</li><li>Add caption, price, call to action and tracked link.</li><li>Schedule using audience insights.</li><li>Confirm publication; manually finish unsupported formats.</li><li>Review views, clicks, inquiries and Shopify sales.</li><li>Repeat winning campaigns and improve weak ones.</li></ol></details>
+<p class="small">8 AM: verify posts and orders. Noon: respond to leads. 6 PM: review results. Sunday: prepare the week. No automatic Metricool data sync.</p></section>
+<div class="missed noprint" id="missed" hidden aria-live="polite"></div>
 
   <nav class="tabs noprint" id="tabs" aria-label="Pick a day"></nav>
 
@@ -314,7 +323,7 @@ var CAPS=[
  {c:"promo",t:"Fresh deal just landed. [DEAL] through Sunday. Code [CODE]. Pay how you like: PayPal, Venmo or Cash App.\n#BostonStreetwear #CustomTees #Rozzie"},
  {c:"printing",t:"Watch it happen. Design goes on, shirt comes off the press, ready to wear. Live printing at Seymore Green, Roslindale.\n#LivePrinting #DTF #CustomTees #Boston"},
  {c:"printing",t:"Bring the idea, leave with the shirt. We print it while you watch. Fast turnaround, 35 Poplar St.\n#Roslindale #CustomApparel #617"},
- {c:"bts",t:"Another day in the shop. Presses hot, orders moving. 19 years in Rozzie and we're just getting started.\n#Roslindale #SmallBusinessBoston #SeymoreGreen"},
+ {c:"bts",t:"Another day in the shop. Presses hot, orders moving. Serving Rozzie since 2007 and we're just getting started.\n#Roslindale #SmallBusinessBoston #SeymoreGreen"},
  {c:"bts",t:"Behind the scenes at Seymore Green. Homegrown, not mass-produced.\n#BostonMade #LocalPride #617"},
  {c:"teaser",t:"Something new drops tomorrow. Turn on notifications and don't sleep on it.\n#SeymoreGreen #Boston #NewDrop"},
  {c:"teaser",t:"Tomorrow. That's all we're saying. tshirtsbysg.com\n#Streetwear #Roslindale"},
@@ -358,6 +367,7 @@ function slotDate(x){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-
 
 /* ---------- missed posts ---------- */
 function missed(){
+  if(store("sg4-metricool")==="1")return [];
   var done=getDone(),skip=getSkip(),now=Date.now(),out=[];
   S.forEach(function(x){
     if(x.story||done[x.id]||skip[x.id])return;
@@ -655,7 +665,7 @@ function tick(){
   var n=new Date(),hm=p2(n.getHours())+":"+p2(n.getMinutes());
   var nd=n.getDay();
   if(nd!==today){today=nd;selected=today;}
-  if(notifyOn()){
+  if(notifyOn()&&store("sg4-metricool")!=="1"){
     dayItems(today).forEach(function(x){
       var k=n.toDateString()+x.id;
       if(x.t===hm&&!fired[k]&&!getDone()[x.id]){
@@ -694,6 +704,19 @@ renderInfo();render();renderCaps();refreshNotifyBtn();
 openDB().then(function(db){DB=db;renderGallery();}).catch(function(){
   $("gallery").innerHTML='<div class="none">Photo storage isn\'t available in this browser. Try Chrome or Safari, or open the deployed link.</div>';
 });
+(function(){
+var themes=["Community & planning","SG Originals","SG Blanks","SG Corporate","SG Promotional","New releases","Customer orders"];
+var ideas=["Prepare next week in Metricool; share neighborhood history.","Feature an original design and link to the shop.","Show garment quality, colors and sizes.","Pitch uniforms, workwear and team apparel.","Show promotional products and request a quote.","Promote a new drop or weekend special.","Show finished orders and behind-the-scenes videos."];
+function read(k,f){try{return JSON.parse(store(k)||"null")||f;}catch(e){return f;}}
+function write(k,v){store(k,JSON.stringify(v));}
+function daykey(){return new Date().toLocaleDateString("en-CA");}
+var tasks=["8 AM — Verify scheduled publications and check orders","Noon — Respond to comments, messages and leads","6 PM — Review engagement and sales","Follow up with business prospects"];
+function daily(){var d=new Date().getDay(),k="sg4-check-"+daykey(),a=read(k,{});$("sg4theme").textContent=themes[d];$("sg4idea").textContent=ideas[d];var t=tasks.slice();if(d===0)t.push("Sunday — Prepare and schedule next week's campaigns");$("sg4checks").replaceChildren();t.forEach(function(v,i){var l=document.createElement("label"),c=document.createElement("input");c.type="checkbox";c.checked=!!a[i];l.style.display="block";l.style.padding="8px 0";l.append(c,document.createTextNode(" "+v));c.onchange=function(){a[i]=c.checked;write(k,a);progress();};$("sg4checks").append(l);});function progress(){$("sg4progress").textContent=t.filter(function(_,i){return a[i];}).length+" of "+t.length+" complete";}progress();}
+$("sg4mode").checked=store("sg4-metricool")==="1";$("sg4mode").onchange=function(){store("sg4-metricool",this.checked?"1":"0");render();};
+var fields=["Views","Website visits","Inquiries","Orders","Weekly sales ($)","Today's sales ($)"];var mk="sg4-metrics-"+weekKey(),dk="sg4-sales-"+daykey();var m=read(mk,{});fields.forEach(function(v,i){var l=document.createElement("label"),c=document.createElement("input");c.type="number";c.min="0";c.step=i>=4?"0.01":"1";c.value=i===5?(store(dk)||""):m[i]||"";l.textContent=v;l.append(c);$("sg4metrics").append(l);c.oninput=function(){if(i===5)store(dk,c.value);else{m[i]=c.value;write(mk,m);}sales();};});function sales(){var n=Math.max(0,Number(store(dk))||0);$("sg4sales").textContent="Today: $"+n.toFixed(2)+" | Baseline $100: "+(n>=100?"met":"$"+(100-n).toFixed(2)+" remaining")+" | Stretch $300–$500";}sales();
+function bank(){var el=$("sg4bank");el.replaceChildren();read("sg4-bank",[]).forEach(function(v,i){var row=document.createElement("div");row.className="cap";var p=document.createElement("p");p.textContent=v.division+" — "+v.product+"\n"+v.draft;var b=document.createElement("button");b.className="btn sm";b.textContent="Copy";b.onclick=function(){copyText(v.draft,b);};var del=document.createElement("button");del.className="btn alt sm";del.textContent="Delete";del.onclick=function(){if(confirm("Delete campaign?")){var a=read("sg4-bank",[]);a.splice(i,1);write("sg4-bank",a);bank();}};row.append(p,b,del);el.append(row);});}
+$("sg4save").onclick=function(){var p=$("sg4product").value.trim(),d=$("sg4draft").value.trim();if(!p||!d)return;var a=read("sg4-bank",[]);a.unshift({division:$("sg4division").value,product:p,draft:d});write("sg4-bank",a);$("sg4product").value="";$("sg4draft").value="";bank();};daily();bank();
+})();
 </script>
 </body>
 </html>
