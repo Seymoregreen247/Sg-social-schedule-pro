@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SG4 Marketing</title>
-<meta name="theme-color" content="#4BBB2A">
+<meta name="theme-color" content="#f2f6f3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -147,6 +147,12 @@ dialog .btns{justify-content:center}
   section{margin-top:22px;break-inside:avoid}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* SG4 light dashboard */
+@media screen {
+:root{color-scheme:light;--g:#4bbb2a;--bg:#f2f6f3;--card:#fff;--line:#d5e1d8;--ink:#182c21;--mute:#506459;--amber:#956000;--paper:#fff;--paper-ink:#182c21;--display:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:960px;padding-top:24px} header{background:#fff;border:1px solid var(--line);border-top:6px solid var(--g);border-radius:18px;padding:24px;box-shadow:0 4px 16px #163b2010} h1,h2{font-weight:800;letter-spacing:-.025em} h1 span,.rhythm b,#msg{color:#176b36} h3{color:#245b39;margin-top:26px} .card,.gridwrap,.ticket{box-shadow:0 3px 12px #163b2009;border:1px solid var(--line)} #command>.card:first-of-type{border-top:4px solid var(--g)} #command>h2{color:#176b36} #sg4theme{color:#176b36} #sg4checks label{border-bottom:1px solid #e5eee7} #sg4checks input,#sg4mode{accent-color:#176b36;width:19px;height:19px;vertical-align:middle} #sg4progress,#sg4sales{background:#e8f5e9;border:1px solid #c5e5c9;padding:12px;border-radius:10px;color:#174e2b;font-weight:700} .btn{background:#176b36;border-color:#176b36;color:white;text-decoration:none} .btn.alt{background:white;color:#245b39;border-color:#a9c6b1} .btn:hover{filter:brightness(.95)} .tab[aria-pressed="true"],.pill[aria-pressed="true"]{background:#176b36;color:white;border-color:#176b36} .ticket-head{background:#d9f2d4;color:#173b25} th,tbody th{background:#eaf2ec;color:#294d36} td.today,th.today{background:#d8f0d8;color:#174e2b} .fields input,.fields select,#sg4draft{width:100%;margin-top:4px;background:#fff;color:var(--ink);border:1px solid #a9c6b1;border-radius:9px;padding:11px 12px;font:1rem var(--body)} .mlabel input{border-color:#476653} .missed{background:#fff9e9;border-color:#e4c67e;border-left-color:#b87900} .skip,.linkbtn{border-color:#a9c6b1} .thumb{background:#e8f0e9} details{margin:20px 0;padding:16px;background:white;border:1px solid var(--line);border-radius:12px} summary{font-weight:800;color:#176b36;cursor:pointer} details li{padding:5px 0} #sg4bank:empty{display:none} .note{border-left-color:#176b36} .cap p{overflow-wrap:anywhere} .row.done .plat,.row.done .time,.row.done .what{color:#65746a} .sub{max-width:65ch}
+}
 </style>
 </head>
 <body>
